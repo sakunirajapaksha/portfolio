@@ -1,16 +1,19 @@
+
 "use client";
-import { motion, useInView } from "framer-motion";
-import { useRef, useState, useEffect } from "react";
-import { 
-  FaGithub, 
-  FaHeart,
+
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  FaGithub,
+  FaArrowRight,
+  FaExternalLinkAlt,
 } from "react-icons/fa";
-import { 
-  SiMongodb, 
-  SiExpress, 
-  SiReact, 
-  SiNodedotjs, 
-  SiTailwindcss, 
+import {
+  SiMongodb,
+  SiExpress,
+  SiReact,
+  SiNodedotjs,
+  SiTailwindcss,
   SiStripe,
   SiSocketdotio,
 } from "react-icons/si";
@@ -19,406 +22,471 @@ import { TbBrandFlutter } from "react-icons/tb";
 import { IoLogoJavascript } from "react-icons/io";
 import Image from "next/image";
 
+// =========================
+// PROJECT DATA
+// =========================
 const projects = [
   {
     id: 1,
     title: "DJ Client Web Application",
-    description: "A comprehensive booking platform for DJs and event organizers with real-time availability, secure payments, and automated scheduling.",
-    longDescription: "This full-stack MERN application allows DJs to manage their calendar, set pricing, and receive bookings. Clients can browse DJs by genre, location, and price range, book sessions, and make secure payments.",
+    description:
+      "A booking platform for DJs and event organizers with availability management, secure payments, and booking features.",
     image: "/projects/dj-booking.jpg",
-    tech: ["MongoDB", "Express.js", "React.js", "Node.js", "Stripe", "Socket.io"],
-    icons: [SiMongodb, SiExpress, SiReact, SiNodedotjs, SiStripe],
-    github: "https://github.com/sakunirajapaksha/DJ_CLIENT_WEB_APPLICATION.git",
+    emoji: "🎧",
+    tech: [
+      "MongoDB",
+      "Express.js",
+      "React.js",
+      "Node.js",
+      "Stripe",
+      "Socket.io",
+    ],
+    github:
+      "https://github.com/sakunirajapaksha/DJ_CLIENT_WEB_APPLICATION.git",
     features: [
-      "Real-time availability calendar",
-      "Secure payment processing",
-      "Automated email notifications",
+      "Booking management",
+      "Availability calendar",
+      "Payment integration",
       "DJ portfolio management",
-      "Review and rating system"
+      "Reviews and ratings",
     ],
     category: "fullstack",
-    emoji: "🎧",
-    bgColor: "from-purple-500/20 to-pink-500/20"
   },
   {
     id: 2,
     title: "Seat Reservation Web Application",
-    description: "Modern seat reservation system for events, cinemas, and transportation with real-time seat selection and booking management.",
-    longDescription: "A complete MERN-based reservation platform featuring interactive seat maps, real-time availability, user authentication, and booking history.",
+    description:
+      "A MERN-based reservation system with interactive seat selection, booking management, and user authentication.",
     image: "/projects/seat-reservation.jpg",
-    tech: ["MongoDB", "Express.js", "React.js", "Node.js", "JWT", "Socket.io"],
-    icons: [SiMongodb, SiExpress, SiReact, SiNodedotjs],
-    github: "https://github.com/sakunirajapaksha/Seat_Resevation_System.git",
+    emoji: "💺",
+    tech: [
+      "MongoDB",
+      "Express.js",
+      "React.js",
+      "Node.js",
+      "JWT",
+      "Socket.io",
+    ],
+    github:
+      "https://github.com/sakunirajapaksha/Seat_Resevation_System.git",
     features: [
       "Interactive seat selection",
-      "Real-time availability updates",
-      "User authentication & profiles",
-      "Booking history & management",
-      "Email confirmation"
+      "Real-time availability",
+      "User authentication",
+      "Booking history",
+      "Email confirmation",
     ],
     category: "fullstack",
-    emoji: "💺",
-    bgColor: "from-blue-500/20 to-cyan-500/20"
   },
   {
     id: 3,
     title: "AI Chatbot Assistant",
-    description: "An intelligent AI chatbot that answers questions, provides recommendations, and engages in natural conversations.",
-    longDescription: "A simple yet powerful AI chatbot built with React and integrated with OpenAI's GPT API. Features include conversation history, typing indicators, and customizable responses.",
+    description:
+      "An AI-powered chatbot application designed to answer questions and support natural conversations.",
     image: "/projects/ai-chatbot.jpg",
-    tech: ["React.js", "Node.js", "OpenAI API", "Express.js", "Socket.io"],
-    icons: [SiReact, SiNodedotjs, SiExpress],
-    github: "https://github.com/sakunirajapaksha/AI_Chatboat.git",
+    emoji: "🤖",
+    tech: [
+      "React.js",
+      "Node.js",
+      "OpenAI API",
+      "Express.js",
+      "Socket.io",
+    ],
+    github:
+      "https://github.com/sakunirajapaksha/AI_Chatboat.git",
     features: [
-      "Natural language processing",
+      "AI-powered conversations",
       "Conversation history",
       "Typing indicators",
       "Customizable responses",
-      "Multi-turn conversations"
     ],
     category: "ai",
-    emoji: "🤖",
-    bgColor: "from-green-500/20 to-emerald-500/20"
   },
   {
     id: 4,
-    title: "Portfolio Website",
-    description: "Modern, responsive portfolio website with smooth animations, dark mode, and optimized performance.",
-    longDescription: "A stunning personal portfolio showcasing skills, projects, and experience with interactive elements, animations, and a contact form.",
+    title: "Personal Portfolio Website",
+    description:
+      "A responsive personal portfolio showcasing development skills, projects, and professional experience.",
     image: "/projects/portfolio.jpg",
-    tech: ["Next.js", "Tailwind CSS", "Framer Motion", "Email.js"],
-    icons: [SiReact, SiTailwindcss],
-    github: "https://github.com/sakunirajapaksha/portfolio.git",
+    emoji: "💼",
+    tech: [
+      "Next.js",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Email.js",
+    ],
+    github:
+      "https://github.com/sakunirajapaksha/portfolio.git",
     features: [
       "Responsive design",
-      "Dark/Light mode",
       "Smooth animations",
-      "Contact form",
-      "SEO optimized"
+      "Project showcase",
+      "Contact section",
+      "SEO setup",
     ],
     category: "frontend",
-    emoji: "💼",
-    bgColor: "from-orange-500/20 to-red-500/20"
   },
   {
     id: 5,
     title: "Cafe Website",
-    description: "Beautiful and responsive cafe website showcasing menu, services, and contact information.",
-    longDescription: "A modern cafe website built with HTML5 and CSS3 featuring an elegant design, responsive layout, and interactive menu display.",
+    description:
+      "A responsive cafe website showcasing menu items, services, gallery, and contact information.",
     image: "/projects/cafe-website.jpg",
+    emoji: "☕",
     tech: ["HTML5", "CSS3", "JavaScript"],
-    icons: [DiHtml5, DiCss3, IoLogoJavascript],
-    github: "https://github.com/sakunirajapaksha/Cafewebsite.git",
+    github:
+      "https://github.com/sakunirajapaksha/Cafewebsite.git",
     features: [
-      "Responsive design",
+      "Responsive layout",
       "Interactive menu",
-      "Contact form",
+      "Contact section",
       "Location map",
-      "Gallery section"
+      "Gallery",
     ],
     category: "frontend",
-    emoji: "☕",
-    bgColor: "from-yellow-500/20 to-amber-500/20"
   },
   {
     id: 6,
     title: "Task Manager App",
-    description: "Cross-platform task management application with drag-and-drop, reminders, and team collaboration.",
-    longDescription: "A Flutter-based task management app featuring task creation, categories, due dates, reminders, and synchronization across devices.",
+    description:
+      "A Flutter-based task management application for organizing tasks, categories, and due dates.",
     image: "/projects/task-manager.jpg",
+    emoji: "✅",
     tech: ["Flutter", "Dart", "SQLite", "Firebase"],
-    icons: [TbBrandFlutter],
-    github: "https://github.com/sakunirajapaksha/task_app.git",
+    github:
+      "https://github.com/sakunirajapaksha/task_app.git",
     features: [
-      "Task creation & management",
-      "Drag-and-drop interface",
-      "Push notifications",
-      "Cloud synchronization",
-      "Dark mode support"
+      "Task creation",
+      "Task organization",
+      "Due dates",
+      "Reminders",
+      "Data synchronization",
     ],
     category: "frontend",
-    emoji: "✅",
-    bgColor: "from-indigo-500/20 to-purple-500/20"
-  }
+  },
+];
+
+// =========================
+// PROJECT CATEGORIES
+// =========================
+const categories = [
+  { id: "all", name: "All Projects" },
+  { id: "fullstack", name: "Full Stack" },
+  { id: "frontend", name: "Frontend" },
+  { id: "ai", name: "AI Projects" },
 ];
 
 export default function Projects() {
-  const ref = useRef(null);
-  const [mounted, setMounted] = useState(false);
   const [filter, setFilter] = useState("all");
-  const [likedProjects, setLikedProjects] = useState({});
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
 
-  // Ensure component is mounted before animations
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  // =========================
+  // FILTER PROJECTS
+  // =========================
+  const filteredProjects =
+    filter === "all"
+      ? projects
+      : projects.filter((project) => project.category === filter);
 
-  const categories = [
-    { id: "all", name: "All Projects", count: projects.length },
-    { id: "fullstack", name: "Full Stack", count: projects.filter(p => p.category === "fullstack").length },
-    { id: "frontend", name: "Frontend", count: projects.filter(p => p.category === "frontend").length },
-    { id: "ai", name: "AI/ML", count: projects.filter(p => p.category === "ai").length },
+  // =========================
+  // UNIQUE TECHNOLOGIES
+  // =========================
+  const uniqueTechnologies = [
+    ...new Set(projects.flatMap((project) => project.tech)),
   ];
 
-  const filteredProjects = filter === "all" 
-    ? projects 
-    : projects.filter(p => p.category === filter);
-
-  const handleLike = (projectId) => {
-    setLikedProjects(prev => ({
-      ...prev,
-      [projectId]: !prev[projectId]
-    }));
+  // =========================
+  // TECHNOLOGY ICONS
+  // =========================
+  const technologyIcons = {
+    MongoDB: SiMongodb,
+    "Express.js": SiExpress,
+    "React.js": SiReact,
+    "Node.js": SiNodedotjs,
+    Stripe: SiStripe,
+    "Socket.io": SiSocketdotio,
+    "Tailwind CSS": SiTailwindcss,
+    HTML5: DiHtml5,
+    CSS3: DiCss3,
+    JavaScript: IoLogoJavascript,
+    Flutter: TbBrandFlutter,
   };
-
-  // Calculate unique technologies count
-  const uniqueTechnologies = [...new Set(projects.flatMap(p => p.tech))];
-
-  // Don't render animations on server
-  if (!mounted) {
-    return (
-      <section
-        ref={ref}
-        id="projects"
-        className="py-20 px-4 relative overflow-hidden"
-      >
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              Featured <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">Projects</span>
-            </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-indigo-500 to-purple-500 mx-auto rounded-full" />
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.slice(0, 3).map((project) => (
-              <div key={project.id} className="bg-white/5 rounded-2xl p-6 border border-white/10">
-                <h3 className="text-xl font-bold text-white">{project.title}</h3>
-                <p className="text-gray-400 text-sm mt-2">{project.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    );
-  }
 
   return (
     <section
-      ref={ref}
       id="projects"
-      className="py-20 px-4 relative overflow-hidden"
+      className="relative overflow-hidden bg-[#FAF8F3] px-4 py-24 text-[#292720] sm:px-6 lg:px-8"
     >
-      {/* Background decoration */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-indigo-500/5 to-transparent pointer-events-none" />
-      
-      <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
+      {/* =========================
+          BACKGROUND DECORATION
+      ========================= */}
+      <div className="pointer-events-none absolute -left-40 top-20 h-80 w-80 rounded-full bg-[#E9E0D2]/40 blur-3xl" />
+
+      <div className="pointer-events-none absolute -right-40 bottom-20 h-80 w-80 rounded-full bg-[#E9E0D2]/40 blur-3xl" />
+
+      <div className="relative z-10 mx-auto max-w-7xl">
+
+        {/* =========================
+            SECTION HEADER
+        ========================= */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mb-12"
+          className="mb-14 text-center"
         >
-          <motion.div
-            initial={{ scale: 0 }}
-            whileInView={{ scale: 1 }}
-            transition={{ delay: 0.2, type: "spring" }}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 mb-4"
-          >
-            <div className="w-2 h-2 rounded-full bg-indigo-400 animate-pulse" />
-            <span className="text-sm text-indigo-300">My Work</span>
-          </motion.div>
-          
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Featured <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">Projects</span>
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#D9D0C4] bg-white/70 px-4 py-2">
+            <span className="h-2 w-2 rounded-full bg-[#8A8175]" />
+            <span className="text-sm font-medium text-[#6F685F]">
+              A selection of my work
+            </span>
+          </div>
+
+          <h2 className="text-4xl font-bold tracking-tight text-[#292720] md:text-5xl">
+            Featured{" "}
+            <span className="text-[#8A8175]">Projects</span>
           </h2>
-          
-          <div className="w-24 h-1 bg-gradient-to-r from-indigo-500 to-purple-500 mx-auto rounded-full" />
-          
-          <p className="text-gray-400 mt-4 max-w-2xl mx-auto">
-            Here are some of my best works. Each project is a unique challenge that helped me grow as a developer.
+
+          <div className="mx-auto mt-5 h-1 w-16 rounded-full bg-[#B8AEA0]" />
+
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#777168]">
+            Explore some of the projects I've worked on, the
+            technologies I've used, and the solutions I've built.
           </p>
         </motion.div>
 
-        {/* Category Filters */}
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
-          {categories.map((category) => (
-            <motion.button
-              key={category.id}
+        {/* =========================
+            PROJECT SUMMARY
+        ========================= */}
+        <div className="mb-12 grid grid-cols-2 gap-4 md:grid-cols-3">
+          {[
+            {
+              value: projects.length,
+              label: "Projects Showcased",
+            },
+            {
+              value: uniqueTechnologies.length,
+              label: "Technologies Used",
+            },
+            {
+              value: categories.length - 1,
+              label: "Project Categories",
+            },
+          ].map((stat, index) => (
+            <motion.div
+              key={stat.label}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3 }}
+              transition={{ delay: index * 0.1 }}
               viewport={{ once: true }}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => setFilter(category.id)}
-              className={`relative px-6 py-2 rounded-full transition-all duration-300 ${
-                filter === category.id
-                  ? "bg-gradient-to-r from-indigo-500 to-purple-500 text-white shadow-lg shadow-indigo-500/25"
-                  : "bg-white/5 border border-white/10 text-gray-300 hover:bg-white/10"
-              }`}
+              whileHover={{ y: -4 }}
+              className="rounded-2xl border border-[#E3DBD0] bg-white p-5 text-center shadow-sm"
             >
-              <span className="text-sm font-medium">{category.name}</span>
-              <span className={`ml-2 text-xs ${
-                filter === category.id ? "text-white/80" : "text-gray-500"
-              }`}>
-                ({category.count})
-              </span>
-            </motion.button>
+              <h3 className="text-2xl font-bold text-[#292720] md:text-3xl">
+                {stat.value}
+              </h3>
+              <p className="mt-2 text-xs text-[#8A8175] sm:text-sm">
+                {stat.label}
+              </p>
+            </motion.div>
           ))}
         </div>
 
-        {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map((project, index) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              whileHover={{ y: -10 }}
-              className="group relative bg-gradient-to-br from-white/5 to-white/0 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/10 hover:border-indigo-500/50 transition-all duration-300"
-            >
-              {/* Project Image */}
-              <div className="relative h-48 overflow-hidden bg-gradient-to-br from-indigo-500/20 to-purple-500/20">
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
-                  onError={(e) => {
-                    e.target.style.display = 'none';
-                    const parent = e.target.parentElement;
-                    if (parent) {
-                      parent.classList.add('flex', 'items-center', 'justify-center');
-                      const emojiDiv = document.createElement('div');
-                      emojiDiv.className = 'text-7xl';
-                      emojiDiv.textContent = project.emoji;
-                      parent.appendChild(emojiDiv);
-                    }
-                  }}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              </div>
+        {/* =========================
+            CATEGORY FILTERS
+        ========================= */}
+        <div className="mb-10 flex flex-wrap justify-center gap-3">
+          {categories.map((category) => {
+            const isActive = filter === category.id;
 
-              {/* Content */}
-              <div className="p-6">
-                <div className="flex justify-between items-start mb-3">
-                  <h3 className="text-xl font-bold text-white group-hover:text-indigo-400 transition-colors">
-                    {project.title}
-                  </h3>
-                  <div className="flex gap-1">
-                    {project.icons.slice(0, 3).map((Icon, i) => (
-                      <div key={i} className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center">
-                        <Icon className="text-xs" />
-                      </div>
-                    ))}
-                  </div>
+            const count =
+              category.id === "all"
+                ? projects.length
+                : projects.filter(
+                    (project) => project.category === category.id
+                  ).length;
+
+            return (
+              <motion.button
+                key={category.id}
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.96 }}
+                onClick={() => setFilter(category.id)}
+                className={`rounded-full border px-5 py-3 text-sm font-medium transition-all duration-300 ${
+                  isActive
+                    ? "border-[#292720] bg-[#292720] text-[#FAF8F3]"
+                    : "border-[#D9D0C4] bg-white text-[#6F685F] hover:border-[#8A8175] hover:bg-[#E9E0D2]/40"
+                }`}
+              >
+                {category.name}
+                <span className="ml-2 opacity-70">
+                  ({count})
+                </span>
+              </motion.button>
+            );
+          })}
+        </div>
+
+        {/* =========================
+            PROJECT CARDS
+        ========================= */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={filter}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.25 }}
+            className="grid gap-7 md:grid-cols-2 lg:grid-cols-3"
+          >
+            {filteredProjects.map((project, index) => (
+              <motion.article
+                key={project.id}
+                initial={{ opacity: 0, y: 25 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.07 }}
+                whileHover={{ y: -7 }}
+                className="group overflow-hidden rounded-2xl border border-[#E3DBD0] bg-white shadow-sm transition-all duration-300 hover:border-[#B8AEA0] hover:shadow-xl"
+              >
+                {/* PROJECT IMAGE */}
+                <div className="relative flex h-52 items-center justify-center overflow-hidden bg-[#E9E0D2]/60">
+                  <span className="absolute text-7xl">
+                    {project.emoji}
+                  </span>
+
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    className="z-10 object-cover transition-transform duration-700 group-hover:scale-105"
+                    onError={(event) => {
+                      event.currentTarget.style.display = "none";
+                    }}
+                  />
+
+                  <div className="absolute inset-0 z-20 bg-gradient-to-t from-[#292720]/30 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+
+                  <span className="absolute right-4 top-4 z-30 rounded-full border border-white/60 bg-white/90 px-3 py-1 text-xs font-medium capitalize text-[#6F685F] backdrop-blur-sm">
+                    {project.category === "ai"
+                      ? "AI Project"
+                      : project.category === "fullstack"
+                      ? "Full Stack"
+                      : "Frontend"}
+                  </span>
                 </div>
 
-                <p className="text-gray-400 text-sm mb-4 line-clamp-2">
-                  {project.description}
-                </p>
+                {/* PROJECT CONTENT */}
+                <div className="p-6">
 
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tech.slice(0, 3).map((tech, i) => (
-                    <span
-                      key={i}
-                      className="px-2 py-1 text-xs rounded-full bg-indigo-500/20 text-indigo-300"
+                  {/* TITLE */}
+                  <div className="mb-3 flex items-start justify-between gap-3">
+                    <h3 className="text-xl font-bold text-[#292720] transition-colors duration-300 group-hover:text-[#8A8175]">
+                      {project.title}
+                    </h3>
+
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View ${project.title} source code on GitHub`}
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E3DBD0] text-[#6F685F] transition-all hover:border-[#292720] hover:bg-[#292720] hover:text-white"
                     >
-                      {tech}
-                    </span>
-                  ))}
-                  {project.tech.length > 3 && (
-                    <span className="px-2 py-1 text-xs rounded-full bg-white/10 text-gray-400">
-                      +{project.tech.length - 3}
-                    </span>
-                  )}
-                </div>
-
-                <div className="mb-4">
-                  <div className="flex flex-wrap gap-1">
-                    {project.features.slice(0, 2).map((feature, i) => (
-                      <span key={i} className="text-xs text-gray-500">
-                        • {feature}
-                      </span>
-                    ))}
+                      <FaGithub />
+                    </a>
                   </div>
-                </div>
 
-                <div className="flex gap-3">
-                  <motion.a
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
+                  {/* DESCRIPTION */}
+                  <p className="mb-5 min-h-[72px] text-sm leading-6 text-[#777168]">
+                    {project.description}
+                  </p>
+
+                  {/* TECHNOLOGIES */}
+                  <div className="mb-5">
+                    <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#8A8175]">
+                      Technologies
+                    </p>
+
+                    <div className="flex flex-wrap gap-2">
+                      {project.tech.map((tech) => {
+                        const TechIcon = technologyIcons[tech];
+
+                        return (
+                          <span
+                            key={tech}
+                            className="inline-flex items-center gap-1.5 rounded-full border border-[#E3DBD0] bg-[#FAF8F3] px-3 py-1.5 text-xs text-[#6F685F]"
+                          >
+                            {TechIcon && (
+                              <TechIcon className="text-sm" />
+                            )}
+                            {tech}
+                          </span>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* FEATURES */}
+                  <div className="mb-6 border-t border-[#EEE8DF] pt-4">
+                    <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#8A8175]">
+                      Key Features
+                    </p>
+
+                    <ul className="space-y-2">
+                      {project.features.slice(0, 3).map((feature) => (
+                        <li
+                          key={feature}
+                          className="flex items-start gap-2 text-xs leading-5 text-[#777168]"
+                        >
+                          <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8A8175]" />
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* GITHUB BUTTON */}
+                  <a
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 text-white text-sm font-medium hover:shadow-lg hover:shadow-indigo-500/25 transition-all"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#292720] px-5 py-3 text-sm font-semibold text-[#FAF8F3] transition-all duration-300 hover:bg-[#4A453D]"
                   >
                     <FaGithub />
-                    View Code
-                  </motion.a>
-                  <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    onClick={() => handleLike(project.id)}
-                    className="flex items-center justify-center px-3 py-2 rounded-lg border border-white/20 text-gray-300 hover:text-red-400 hover:border-red-400/50 transition-all"
-                  >
-                    <FaHeart className={likedProjects[project.id] ? "text-red-500 fill-red-500" : ""} />
-                  </motion.button>
+                    View Source Code
+                    <FaExternalLinkAlt className="ml-1 text-xs" />
+                  </a>
                 </div>
-              </div>
+              </motion.article>
+            ))}
+          </motion.div>
+        </AnimatePresence>
 
-              <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10" style={{ padding: '1px' }} />
-            </motion.div>
-          ))}
-        </div>
+        {/* =========================
+            VIEW MORE ON GITHUB
+        ========================= */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+          className="mt-14 text-center"
+        >
+          <p className="mb-5 text-sm text-[#777168]">
+            Interested in seeing more of my work?
+          </p>
 
-        {/* View More Button */}
-        <div className="text-center mt-12">
-          <motion.button
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6 }}
-            viewport={{ once: true }}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => window.open("https://github.com/sakunirajapaksha", "_blank")}
-            className="inline-flex items-center gap-2 px-8 py-3 rounded-xl bg-white/5 border border-white/10 text-white font-semibold hover:bg-white/10 transition-all"
+          <a
+            href="https://github.com/sakunirajapaksha"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-3 rounded-xl border border-[#D9D0C4] bg-white px-7 py-4 font-semibold text-[#292720] transition-all duration-300 hover:-translate-y-1 hover:border-[#8A8175] hover:bg-[#E9E0D2]/40"
           >
-            <FaGithub />
+            <FaGithub className="text-lg" />
             View More on GitHub
-          </motion.button>
-        </div>
-
-        {/* Project Stats Summary */}
-        <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
-          {[
-            { label: "Total Projects", value: projects.length, suffix: "" },
-            { label: "Technologies Used", value: uniqueTechnologies.length, suffix: "+" },
-            { label: "GitHub Repos", value: projects.length, suffix: "" },
-            { label: "Categories", value: categories.filter(c => c.id !== "all").length, suffix: "" },
-          ].map((stat, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7 + index * 0.1 }}
-              viewport={{ once: true }}
-              whileHover={{ y: -5 }}
-              className="text-center p-4 rounded-xl bg-white/5 border border-white/10"
-            >
-              <div className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
-                {stat.value}{stat.suffix}
-              </div>
-              <div className="text-xs text-gray-400 mt-1">{stat.label}</div>
-            </motion.div>
-          ))}
-        </div>
+            <FaArrowRight className="text-sm" />
+          </a>
+        </motion.div>
       </div>
     </section>
   );

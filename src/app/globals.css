@@ -1,34 +1,54 @@
+
 @import "tailwindcss";
+
+/* ================================
+   GLOBAL LIGHT THEME
+================================ */
+
+:root {
+  --background: #FAF8F3;
+  --foreground: #292720;
+  --primary: #8A8175;
+  --secondary: #E9E0D2;
+}
 
 html {
   scroll-behavior: smooth;
 }
 
-/* Custom scrollbar */
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* ================================
+   CUSTOM SCROLLBAR
+================================ */
+
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #1e1e2f;
+  background: #F1EDE5;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #6366f1;
+  background: #B8AEA0;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #818cf8;
+  background: #8A8175;
 }
 
+/* ================================
+   ANIMATIONS
+================================ */
+
 @keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .animate-spin-slow {
@@ -45,18 +65,17 @@ html {
 }
 
 @keyframes shimmer {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(100%);
-  }
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
 }
 
 .animate-shimmer {
   animation: shimmer 2s infinite;
 }
 
+/* ================================
+   TEXT UTILITIES
+================================ */
 
 .line-clamp-2 {
   display: -webkit-box;
@@ -66,26 +85,39 @@ html {
 }
 
 @keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .animate-spin {
   animation: spin 1s linear infinite;
 }
+
 @keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
 }
 
 .animate-pulse {
   animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ================================
+   ACCESSIBILITY & BROWSER SUPPORT
+================================ */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #B8AEA0 #F1EDE5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
