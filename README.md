@@ -2,7 +2,7 @@
 
 A modern, responsive full-stack developer portfolio showcasing projects, skills, and experience with a sleek dark theme interface.
 
-**Live Demo:** [portfolio-flax-one-44.vercel.app](https://portfolio-flax-one-44.vercel.app)
+**Live Demo:** https://portfolio-1rdv.vercel.app/
 
 ---
 
