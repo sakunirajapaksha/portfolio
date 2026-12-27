@@ -125,7 +125,7 @@ This project is open source and available under the MIT License.
 **Sakuni Rajapaksha**
 
 - GitHub: [@sakunirajapaksha](https://github.com/sakunirajapaksha)
-- Portfolio: [portfolio-flax-one-44.vercel.app](https://portfolio-flax-one-44.vercel.app)
+- Portfolio: https://portfolio-1rdv.vercel.app/
 
 ---
 
