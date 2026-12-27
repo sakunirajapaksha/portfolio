@@ -2,7 +2,7 @@
 
 A modern, responsive full-stack developer portfolio showcasing projects, skills, and experience with a sleek dark theme interface.
 
-**Live Demo:** https://portfolio-1rdv.vercel.app/
+**Live Demo:** https://portfolio-flax-one-44.vercel.app
 
 ---
 
@@ -125,7 +125,7 @@ This project is open source and available under the MIT License.
 **Sakuni Rajapaksha**
 
 - GitHub: [@sakunirajapaksha](https://github.com/sakunirajapaksha)
-- Portfolio: https://portfolio-1rdv.vercel.app/
+- Portfolio: https://portfolio-flax-one-44.vercel.app
 
 ---
 
